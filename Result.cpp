@@ -94,9 +94,10 @@ void loadData() {
 void saveData() {
     ofstream file(FILE_NAME);
 
-    file << students.size() << endl;
+    file << students.size()<<endl;
 
-    for (auto item : students) {
+
+    for (auto item:students) {
         file << item.first << endl;
         file << item.second.name << endl;
         file << item.second.marks.size() << endl;
@@ -106,10 +107,8 @@ void saveData() {
             file << course.second << endl;
         }
     }
-
     file.close();
 }
-
 // Read marks
 double readMark() {
     double mark;
