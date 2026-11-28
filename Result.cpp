@@ -127,3 +127,77 @@ double readMark() {
         cin.ignore(10000, '\n');
     }
 }
+// Add student
+void addStudent() {
+    string id, name;
+
+    cout << "Student ID: ";
+    getline(cin, id);
+
+    if (id.empty()) {
+        cout << "ID cannot be empty.\n";
+        return;
+    }
+
+    if (students.count(id)) {
+        cout << "Student ID already exists.\n";
+        return;
+    }
+
+    cout << "Student Name: ";
+    getline(cin, name);
+
+    students[id].name = name;
+
+    saveData();
+
+    cout << "Student added successfully!\n";
+}
+
+// Add or update marks
+void addMarks() {
+    string id, course;
+
+    cout << "Student ID: ";
+    getline(cin, id);
+
+    if (!students.count(id)) {
+        cout << "Student not found.\n";
+        return;
+    }
+
+    cout << "Course Name: ";
+    getline(cin, course);
+
+    if (course.empty()) {
+        cout << "Course name cannot be empty.\n";
+        return;
+    }
+
+    double mark = readMark();
+
+    students[id].marks[course] = mark;
+
+    saveData();
+
+    cout << "Marks saved successfully!\n";
+}
+
+// View student result
+void viewResult() {
+    string id;
+
+    cout << "Student ID: ";
+    getline(cin, id);
+
+    if (!students.count(id)) {
+        cout << "Student not found.\n";
+        return;
+    }
+
+    Student s = students[id];
+
+    cout << "\nStudent Name: " << s.name << endl;
+    cout << "Student ID: " << id << endl;
+
+    cout << "\n";
