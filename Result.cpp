@@ -14,7 +14,7 @@ struct Student {
 
 map<string, Student> students;
 
-const string FILE_NAME = "students.txt";
+const string FILE_NAME = "student.txt";
 
 // Grade and GPA calculation
 pair<string, double> gradePoint(double mark) {
