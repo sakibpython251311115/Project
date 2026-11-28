@@ -243,3 +243,35 @@ int main() {
 
         cin.ignore(10000, '\n');
 
+        switch (choice) {
+            case 1:
+                addStudent();
+                break;
+
+            case 2:
+                addMarks();
+                break;
+
+            case 3:
+                viewResult();
+                break;
+
+            case 4:
+                meritList();
+                break;
+
+            case 0:
+                saveData();
+                cout << "Program closed.\n";
+                break;
+
+            default:
+                cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
+
+
