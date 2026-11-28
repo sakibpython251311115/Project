@@ -201,3 +201,45 @@ void viewResult() {
     cout << "Student ID: " << id << endl;
 
     cout << "\n";
+cout << left << setw(8) << "Rank"
+         << setw(15) << "ID"
+         << setw(25) << "Name"
+         << "GPA" << endl;
+
+    int rank = 1;
+
+    for (auto item : ranked) {
+        cout << left << setw(8) << rank++
+             << setw(15) << item.first
+             << setw(25) << item.second.name
+             << fixed << setprecision(2)
+             << calculateGPA(item.second) << endl;
+    }
+}
+
+// Main menu
+int main() {
+    loadData();
+
+    int choice;
+
+    do {
+        cout << "\n===== Student Result System =====\n";
+        cout << "1. Add Student\n";
+        cout << "2. Add/Update Marks\n";
+        cout << "3. View Student Result\n";
+        cout << "4. Merit List\n";
+        cout << "0. Exit\n";
+
+        cout << "Choose: ";
+
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+
+            cout << "Invalid input!\n";
+            continue;
+        }
+
+        cin.ignore(10000, '\n');
+
