@@ -2,6 +2,7 @@
 #include <fstream>
 #include <map>
 #include <vector>
+#include <string>
 #include <iomanip>
 #include <algorithm>
 
@@ -94,10 +95,9 @@ void loadData() {
 void saveData() {
     ofstream file(FILE_NAME);
 
-    file << students.size()<<endl;
+    file << students.size() << endl;
 
-
-    for (auto item:students) {
+    for (auto item : students) {
         file << item.first << endl;
         file << item.second.name << endl;
         file << item.second.marks.size() << endl;
@@ -107,8 +107,10 @@ void saveData() {
             file << course.second << endl;
         }
     }
+
     file.close();
 }
+
 // Read marks
 double readMark() {
     double mark;
@@ -127,6 +129,7 @@ double readMark() {
         cin.ignore(10000, '\n');
     }
 }
+
 // Add student
 void addStudent() {
     string id, name;
@@ -201,7 +204,46 @@ void viewResult() {
     cout << "Student ID: " << id << endl;
 
     cout << "\n";
-cout << left << setw(8) << "Rank"
+
+    cout << left << setw(20) << "Course"
+         << right << setw(10) << "Marks"
+         << setw(10) << "Grade"
+         << setw(10) << "GP" << endl;
+
+    for (auto course : s.marks) {
+        auto result = gradePoint(course.second);
+
+        cout << left << setw(20) << course.first
+             << right << setw(10) << fixed
+             << setprecision(1) << course.second
+             << setw(10) << result.first
+             << setw(10) << setprecision(2)
+             << result.second << endl;
+    }
+
+    cout << "\nGPA: "
+         << fixed << setprecision(2)
+         << calculateGPA(s) << endl;
+}
+
+// Merit list
+void meritList() {
+    vector<pair<string, Student>> ranked;
+
+    for (auto item : students) {
+        ranked.push_back(item);
+    }
+
+    sort(ranked.begin(), ranked.end(),
+         [](const pair<string, Student> &a,
+            const pair<string, Student> &b) {
+             return calculateGPA(a.second) >
+                    calculateGPA(b.second);
+         });
+
+    cout << "\n";
+
+    cout << left << setw(8) << "Rank"
          << setw(15) << "ID"
          << setw(25) << "Name"
          << "GPA" << endl;
@@ -273,5 +315,3 @@ int main() {
 
     return 0;
 }
-
-
